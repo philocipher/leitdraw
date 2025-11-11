@@ -22,7 +22,7 @@ description: "Task list template for feature implementation"
 
 - **Single project**: `src/`, `tests/` at repository root
 - **Web app**: `backend/src/`, `frontend/src/`
-- **Mobile**: `api/src/`, `ios/src/` or `android/src/`
+- **Mobile (LeitDraw default)**: `android/app/src/main/` for source, and `android/app/src/androidTest/` for instrumentation tests
 - Paths shown below assume single project - adjust based on plan.md structure
 
 <!-- 
@@ -49,8 +49,8 @@ description: "Task list template for feature implementation"
 **Purpose**: Project initialization and basic structure
 
 - [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T002 Initialize Android project (Kotlin, Jetpack Compose, Material 3)
+- [ ] T003 [P] Configure linting and formatting tools (ktlint/spotless)
 
 ---
 
@@ -62,12 +62,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Setup Room database schema and migrations (Deck, Card, Box, ReviewLog)
+- [ ] T005 [P] Implement deterministic Leitner scheduler service with unit tests (test-first)
+- [ ] T006 [P] Implement drawing data model (strokes, paths, serialization) + undo/redo core
+- [ ] T007 Create repositories for cards/decks with atomic persistence and autosave
+- [ ] T008 Configure error handling and structured logging (exclude personal content)
+- [ ] T009 Setup build variants and performance testing harness (baseline profile / macrobenchmark)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -88,10 +88,10 @@ Examples of foundational tasks (adjust based on your project):
 
 ### Implementation for User Story 1
 
-- [ ] T012 [P] [US1] Create [Entity1] model in src/models/[entity1].py
-- [ ] T013 [P] [US1] Create [Entity2] model in src/models/[entity2].py
-- [ ] T014 [US1] Implement [Service] in src/services/[service].py (depends on T012, T013)
-- [ ] T015 [US1] Implement [endpoint/feature] in src/[location]/[file].py
+- [ ] T012 [P] [US1] Implement Compose screens for deck list and card editor
+- [ ] T013 [P] [US1] Implement Canvas drawing surface (both sides) with basic tools
+- [ ] T014 [US1] Wire autosave and undo/redo stacks per side
+- [ ] T015 [US1] Bind Room persistence and scheduler hooks
 - [ ] T016 [US1] Add validation and error handling
 - [ ] T017 [US1] Add logging for user story 1 operations
 

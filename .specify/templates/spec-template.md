@@ -84,16 +84,16 @@
 
 ### Functional Requirements
 
-- **FR-001**: System MUST [specific capability, e.g., "allow users to create accounts"]
-- **FR-002**: System MUST [specific capability, e.g., "validate email addresses"]  
-- **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
-- **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
-- **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-001**: App MUST allow creation of Leitner flashcards with freehand drawing + rich text on both sides.
+- **FR-002**: App MUST autosave card edits locally within 100ms without blocking the UI thread.
+- **FR-003**: Review flow MUST implement deterministic Leitner scheduling (promotion/demotion rules defined).
+- **FR-004**: Drawing canvas MUST support ≥500 strokes per side with undo/redo stack of ≥50 operations.
+- **FR-005**: App MUST start to interactive study screen in <150ms on baseline device (baseline defined in plan.md).
 
 *Example of marking unclear requirements:*
 
-- **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
-- **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+- **FR-006**: Offline sync/export format [NEEDS CLARIFICATION: format and encryption].
+- **FR-007**: Encryption of sensitive scheduling metadata [NEEDS CLARIFICATION: which fields require encryption?]
 
 ### Key Entities *(include if feature involves data)*
 

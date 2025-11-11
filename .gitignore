@@ -1,0 +1,42 @@
+node_modules/
+dist/
+build/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/
+*.iml
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+pubspec.lock
+
+# Flutter/Platform specifics
+.metadata
+app/.metadata
+
+# Android
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/app/**/google-services.json
+
+# iOS/macOS CocoaPods
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.podspec
+app/macos/Pods/
+
+# Linux/Windows ephemeral build dirs
+app/linux/flutter/ephemeral/
+app/windows/flutter/ephemeral/
+
+# Backup or generated caches
+app/android_backup/

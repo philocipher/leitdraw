@@ -31,7 +31,20 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Project-wide gates derived from `/.specify/memory/constitution.md` (LeitDraw):
+
+- Performance: Define concrete targets and how to measure them (startup <150ms to first
+  interactive screen; card render/flip <50ms; maintain 60fps drawing on baseline device).
+- UX Flow: Card creation path must be ≤3 gestures (create → draw → type → save) and verified
+  by an instrumentation test.
+- Scheduling: Use deterministic Leitner box model; specify promotion/demotion rules and data
+  schema; include snapshot tests for due-card ordering.
+- Offline-first & Privacy: All user flows work offline; no network calls; storage is local;
+  logs exclude personal content.
+- Test Discipline: Unit tests for core logic created first; include instrumentation/perf
+  tests covering startup, drawing, undo/redo, review flow, and persistence.
+- Simplicity: Single-module Android app (Kotlin + Jetpack Compose + Room) unless justified in
+  Complexity Tracking.
 
 ## Project Structure
 
