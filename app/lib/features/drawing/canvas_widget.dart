@@ -24,6 +24,8 @@ class DrawingCanvas extends StatefulWidget {
 class _DrawingCanvasState extends State<DrawingCanvas> {
   models.DrawTool _currentTool = models.DrawTool.pen;
   Color _currentColor = Colors.black;
+  double _penWidth = 3.0;
+  double _eraserWidth = 10.0;
   final List<List<models.Stroke>> _undoStack = [];
   final List<List<models.Stroke>> _redoStack = [];
   models.Stroke? _currentStroke;
@@ -61,7 +63,7 @@ class _DrawingCanvasState extends State<DrawingCanvas> {
           )
         ],
         colorRGBA: _currentColor.value,
-        width: _currentTool == models.DrawTool.pen ? 3.0 : 10.0,
+        width: _currentTool == models.DrawTool.pen ? _penWidth : _eraserWidth,
         alpha: 1.0,
         startedAt: now,
         endedAt: now,
@@ -173,6 +175,30 @@ class _DrawingCanvasState extends State<DrawingCanvas> {
                       setState(() => _currentTool = models.DrawTool.pen),
                   tooltip: 'Pen',
                 ),
+                if (_currentTool == models.DrawTool.pen) ...[
+                  const SizedBox(width: 4),
+                  PopupMenuButton<double>(
+                    tooltip: 'Pen size',
+                    onSelected: (value) => setState(() => _penWidth = value),
+                    itemBuilder: (context) => [
+                      const PopupMenuItem<double>(
+                          value: 1.0, child: Text('Hairline (1)')),
+                      const PopupMenuItem<double>(
+                          value: 3.0, child: Text('Fine (3)')),
+                      const PopupMenuItem<double>(
+                          value: 6.0, child: Text('Medium (6)')),
+                      const PopupMenuItem<double>(
+                          value: 10.0, child: Text('Bold (10)')),
+                    ],
+                    child: Row(
+                      children: [
+                        const Icon(Icons.brush),
+                        const SizedBox(width: 4),
+                        Text('${_penWidth.toStringAsFixed(0)}'),
+                      ],
+                    ),
+                  ),
+                ],
                 // Eraser tool
                 IconButton(
                   icon: const Icon(Icons.backspace_outlined),
@@ -183,6 +209,34 @@ class _DrawingCanvasState extends State<DrawingCanvas> {
                       setState(() => _currentTool = models.DrawTool.eraser),
                   tooltip: 'Eraser',
                 ),
+                if (_currentTool == models.DrawTool.eraser) ...[
+                  const SizedBox(width: 4),
+                  PopupMenuButton<double>(
+                    tooltip: 'Eraser size',
+                    onSelected: (value) => setState(() => _eraserWidth = value),
+                    itemBuilder: (context) => [
+                      const PopupMenuItem<double>(
+                          value: 6.0, child: Text('Small (6)')),
+                      const PopupMenuItem<double>(
+                          value: 10.0, child: Text('Medium (10)')),
+                      const PopupMenuItem<double>(
+                          value: 16.0, child: Text('Large (16)')),
+                      const PopupMenuItem<double>(
+                          value: 24.0, child: Text('XL (24)')),
+                      const PopupMenuItem<double>(
+                          value: 32.0, child: Text('XXL (32)')),
+                      const PopupMenuItem<double>(
+                          value: 48.0, child: Text('XXXL (48)')),
+                    ],
+                    child: Row(
+                      children: [
+                        const Icon(Icons.brush),
+                        const SizedBox(width: 4),
+                        Text('${_eraserWidth.toStringAsFixed(0)}'),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(width: 8),
                 // Text tool
                 if (widget.onAddText != null)
@@ -265,15 +319,18 @@ class _DrawingCanvasState extends State<DrawingCanvas> {
           child: Container(
             color: Colors.white,
             child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
               onPanStart: _onPanStart,
               onPanUpdate: _onPanUpdate,
               onPanEnd: _onPanEnd,
-              child: CustomPaint(
-                painter: _CanvasPainter(
-                  strokes: widget.face.strokes,
-                  currentStroke: _currentStroke,
+              child: ClipRect(
+                child: CustomPaint(
+                  painter: _CanvasPainter(
+                    strokes: widget.face.strokes,
+                    currentStroke: _currentStroke,
+                  ),
+                  size: Size.infinite,
                 ),
-                size: Size.infinite,
               ),
             ),
           ),

@@ -74,6 +74,27 @@ class _EditorScreenState extends State<EditorScreen> {
     setState(() => _showingFront = !_showingFront);
   }
 
+  Future<void> _createNewCard() async {
+    _autosaveTimer?.cancel();
+    if (_isDirty) {
+      await _save();
+    }
+
+    final newCard = models.Card.create(widget.deckId);
+    await CardRepo.save(newCard);
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => EditorScreen(
+          deckId: widget.deckId,
+          card: newCard,
+        ),
+      ),
+    );
+  }
+
   void _addTextBlock() {
     final face = _showingFront ? _card.front : _card.back;
     // Use the current color from canvas
@@ -336,6 +357,11 @@ class _EditorScreenState extends State<EditorScreen> {
       appBar: AppBar(
         title: Text(_showingFront ? 'Front' : 'Back'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.note_add_outlined),
+            onPressed: _createNewCard,
+            tooltip: 'New card',
+          ),
           IconButton(
             icon: const Icon(Icons.flip),
             onPressed: _flipCard,

@@ -12,6 +12,14 @@
 
 The app has a single screen showing "Welcome to LeitDraw" with a placeholder "New Deck" button.
 
+### Editing behavior
+
+- Undo/Redo in the drawing toolbar only affect freehand drawing (strokes). Text boxes and images are not changed by Undo/Redo.
+- The toolbar action "Clear drawing" clears only strokes; it does not delete text boxes or pictures.
+- Eraser size is adjustable from the toolbar when Eraser is selected (Small/Medium/Large/XL presets).
+ - Pen size is adjustable from the toolbar when Pen is selected (Hairline/Fine/Medium/Bold presets). 
+ - Eraser size is adjustable from the toolbar when Eraser is selected (Small/Medium/Large/XL presets).
+
 ## To Run
 
 ```bash
