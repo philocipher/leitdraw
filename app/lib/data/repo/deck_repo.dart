@@ -93,4 +93,67 @@ class CardRepo {
 
     return due;
   }
+
+  static Future<List<Card>> getAllDueCards() async {
+    final filenames = await FileStore.listFiles(prefix: 'card_');
+    final cards = <Card>[];
+
+    for (final filename in filenames) {
+      final json = await FileStore.readJson(filename);
+      if (json != null) {
+        cards.add(Card.fromJson(json));
+      }
+    }
+
+    final now = DateTime.now();
+    final due = cards
+        .where((c) => c.dueAt.isBefore(now) || c.dueAt.isAtSameMomentAs(now))
+        .toList();
+
+    // Deterministic ordering: dueAt, then box priority (lower box = higher priority), then createdAt
+    due.sort((a, b) {
+      final dateCompare = a.dueAt.compareTo(b.dueAt);
+      if (dateCompare != 0) return dateCompare;
+
+      final boxCompare = a.currentBox.compareTo(b.currentBox);
+      if (boxCompare != 0) return boxCompare;
+
+      return a.createdAt.compareTo(b.createdAt);
+    });
+
+    return due;
+  }
+
+  static Future<List<Card>> getAllCardsByBox(int boxNumber) async {
+    final filenames = await FileStore.listFiles(prefix: 'card_');
+    final cards = <Card>[];
+
+    for (final filename in filenames) {
+      final json = await FileStore.readJson(filename);
+      if (json != null) {
+        final card = Card.fromJson(json);
+        if (card.currentBox == boxNumber) {
+          cards.add(card);
+        }
+      }
+    }
+
+    cards.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    return cards;
+  }
+
+  static Future<Map<int, int>> getCardCountsByBox() async {
+    final filenames = await FileStore.listFiles(prefix: 'card_');
+    final counts = <int, int>{1: 0, 2: 0, 3: 0, 4: 0, 5: 0};
+
+    for (final filename in filenames) {
+      final json = await FileStore.readJson(filename);
+      if (json != null) {
+        final card = Card.fromJson(json);
+        counts[card.currentBox] = (counts[card.currentBox] ?? 0) + 1;
+      }
+    }
+
+    return counts;
+  }
 }

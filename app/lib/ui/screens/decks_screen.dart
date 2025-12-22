@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../data/models/deck.dart';
 import '../../data/repo/deck_repo.dart';
 import 'deck_detail_screen.dart';
+import 'practice_screen.dart';
+import 'leitner_boxes_screen.dart';
 
 class DecksScreen extends StatefulWidget {
   const DecksScreen({super.key});
@@ -12,6 +14,7 @@ class DecksScreen extends StatefulWidget {
 
 class _DecksScreenState extends State<DecksScreen> {
   List<Deck> _decks = [];
+  int _totalDueCount = 0;
   bool _loading = true;
 
   @override
@@ -23,8 +26,10 @@ class _DecksScreenState extends State<DecksScreen> {
   Future<void> _loadDecks() async {
     setState(() => _loading = true);
     final decks = await DeckRepo.getAll();
+    final allDueCards = await CardRepo.getAllDueCards();
     setState(() {
       _decks = decks;
+      _totalDueCount = allDueCards.length;
       _loading = false;
     });
   }
@@ -99,12 +104,54 @@ class _DecksScreenState extends State<DecksScreen> {
     }
   }
 
+  void _startPracticeAll() {
+    if (_totalDueCount == 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('No cards due for review')),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const PracticeScreen(),
+      ),
+    ).then((_) => _loadDecks());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Text('LeitDraw'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.view_module_outlined),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LeitnerBoxesScreen(),
+                ),
+              ).then((_) => _loadDecks());
+            },
+            tooltip: 'Leitner Boxes',
+          ),
+          if (_totalDueCount > 0)
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Badge(
+                  label: Text('$_totalDueCount'),
+                  child: IconButton(
+                    icon: const Icon(Icons.school),
+                    onPressed: _startPracticeAll,
+                    tooltip: 'Practice all due cards',
+                  ),
+                ),
+              ),
+            ),
           IconButton(
             icon: const Icon(Icons.info_outline),
             onPressed: () {

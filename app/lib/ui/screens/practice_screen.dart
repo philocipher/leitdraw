@@ -6,9 +6,9 @@ import '../../data/repo/deck_repo.dart';
 import '../../features/leitner/scheduler.dart';
 
 class PracticeScreen extends StatefulWidget {
-  final String deckId;
+  final String? deckId;
 
-  const PracticeScreen({super.key, required this.deckId});
+  const PracticeScreen({super.key, this.deckId});
 
   @override
   State<PracticeScreen> createState() => _PracticeScreenState();
@@ -28,7 +28,9 @@ class _PracticeScreenState extends State<PracticeScreen> {
 
   Future<void> _loadDueCards() async {
     setState(() => _loading = true);
-    final cards = await CardRepo.getDueCards(widget.deckId);
+    final cards = widget.deckId != null
+        ? await CardRepo.getDueCards(widget.deckId!)
+        : await CardRepo.getAllDueCards();
     setState(() {
       _dueCards = cards;
       _loading = false;
